@@ -1,0 +1,73 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "CL001",
+      "cluster_name": "Operation CBI Ghost",
+      "total_victims": 47,
+      "estimated_fraud_amount_inr": 12400000,
+      "active_since": "2024-03",
+      "identifiers": ["9876543210", "9812345678", "mule1@paytm", "9845123456"],
+      "nodes": [
+        {"id": "9876543210", "type": "scammer", "risk": 0.97, "label": "Primary Scammer", "calls_made": 234, "state": "Jharkhand"},
+        {"id": "9812345678", "type": "scammer", "risk": 0.91, "label": "Co-conspirator", "calls_made": 187, "state": "West Bengal"},
+        {"id": "mule1@paytm", "type": "mule", "risk": 0.82, "label": "Money Mule #1", "amount_received_inr": 450000},
+        {"id": "mule2@phonepe", "type": "mule", "risk": 0.76, "label": "Money Mule #2", "amount_received_inr": 320000},
+        {"id": "victim_001", "type": "victim", "risk": 0.0, "label": "Victim — Delhi", "amount_lost_inr": 85000},
+        {"id": "victim_002", "type": "victim", "risk": 0.0, "label": "Victim — Mumbai", "amount_lost_inr": 150000},
+        {"id": "victim_003", "type": "victim", "risk": 0.0, "label": "Victim — Hyderabad", "amount_lost_inr": 60000}
+      ],
+      "edges": [
+        {"from": "9876543210", "to": "victim_001", "label": "47 min call", "type": "call"},
+        {"from": "9876543210", "to": "victim_002", "label": "3.2 hr call", "type": "call"},
+        {"from": "9812345678", "to": "victim_003", "label": "1.8 hr call", "type": "call"},
+        {"from": "victim_001", "to": "mule1@paytm", "label": "₹85,000 UPI", "type": "transaction"},
+        {"from": "victim_002", "to": "mule1@paytm", "label": "₹1,50,000 UPI", "type": "transaction"},
+        {"from": "victim_003", "to": "mule2@phonepe", "label": "₹60,000 UPI", "type": "transaction"},
+        {"from": "mule1@paytm", "to": "9876543210", "label": "Cash withdrawal", "type": "transaction"},
+        {"from": "mule2@phonepe", "to": "9812345678", "label": "Cash withdrawal", "type": "transaction"}
+      ]
+    },
+    {
+      "cluster_id": "CL002",
+      "cluster_name": "KYC Fraud Ring — HDFC Fake",
+      "total_victims": 23,
+      "estimated_fraud_amount_inr": 3400000,
+      "active_since": "2024-08",
+      "identifiers": ["9123456789", "kyc.agent@paytm"],
+      "nodes": [
+        {"id": "9123456789", "type": "scammer", "risk": 0.89, "label": "KYC Fraudster", "calls_made": 156},
+        {"id": "kyc.agent@paytm", "type": "mule", "risk": 0.74, "label": "Collection Account"},
+        {"id": "victim_004", "type": "victim", "risk": 0.0, "label": "Victim — Pune", "amount_lost_inr": 45000},
+        {"id": "victim_005", "type": "victim", "risk": 0.0, "label": "Victim — Nagpur", "amount_lost_inr": 30000}
+      ],
+      "edges": [
+        {"from": "9123456789", "to": "victim_004", "label": "22 min call", "type": "call"},
+        {"from": "9123456789", "to": "victim_005", "label": "18 min call", "type": "call"},
+        {"from": "victim_004", "to": "kyc.agent@paytm", "label": "₹45,000 NEFT", "type": "transaction"},
+        {"from": "victim_005", "to": "kyc.agent@paytm", "label": "₹30,000 UPI", "type": "transaction"}
+      ]
+    },
+    {
+      "cluster_id": "CL003",
+      "cluster_name": "Investment Scam Ring — Fake Trading App",
+      "total_victims": 31,
+      "estimated_fraud_amount_inr": 8700000,
+      "active_since": "2024-11",
+      "identifiers": ["invest.profits@upi", "9988776655", "trade.master@paytm"],
+      "nodes": [
+        {"id": "9988776655", "type": "scammer", "risk": 0.94, "label": "Ring Leader", "calls_made": 312},
+        {"id": "invest.profits@upi", "type": "mule", "risk": 0.88, "label": "Collection UPI #1"},
+        {"id": "trade.master@paytm", "type": "mule", "risk": 0.81, "label": "Collection UPI #2"},
+        {"id": "victim_006", "type": "victim", "risk": 0.0, "label": "Victim — Bangalore", "amount_lost_inr": 200000},
+        {"id": "victim_007", "type": "victim", "risk": 0.0, "label": "Victim — Chennai", "amount_lost_inr": 350000}
+      ],
+      "edges": [
+        {"from": "9988776655", "to": "victim_006", "label": "WhatsApp group", "type": "call"},
+        {"from": "9988776655", "to": "victim_007", "label": "WhatsApp group", "type": "call"},
+        {"from": "victim_006", "to": "invest.profits@upi", "label": "₹2,00,000 UPI", "type": "transaction"},
+        {"from": "victim_007", "to": "trade.master@paytm", "label": "₹3,50,000 UPI", "type": "transaction"},
+        {"from": "invest.profits@upi", "to": "9988776655", "label": "Cash layering", "type": "transaction"}
+      ]
+    }
+  ]
+}

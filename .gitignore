@@ -1,0 +1,14 @@
+backend/.env
+backend/__pycache__/
+backend/agents/__pycache__/
+node_modules/
+frontend/dist/
+*.pyc
+*.pyo
+.DS_Store
+.env
+*.egg-info/
+dist/
+build/
+.venv/
+venv/

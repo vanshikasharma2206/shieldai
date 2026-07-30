@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShieldAI — Architecture Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0A0F1E;
+    color: #F9FAFB;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 32px 24px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    text-align: center;
+    color: #6B7280;
+    font-size: 13px;
+    margin-bottom: 36px;
+  }
+  .tagline { color: #3B82F6; }
+
+  .diagram {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+
+  /* ── Layer boxes ── */
+  .layer {
+    width: 100%;
+    border-radius: 14px;
+    border: 1.5px solid;
+    padding: 16px 20px;
+    position: relative;
+  }
+  .layer-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.6;
+  }
+  .layer-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .layer-sub {
+    font-size: 12px;
+    opacity: 0.55;
+  }
+
+  /* User layer */
+  .layer-user   { border-color: #374151; background: #111827; }
+  /* Frontend */
+  .layer-frontend { border-color: #3B82F6; background: rgba(59,130,246,0.06); }
+  /* Backend */
+  .layer-backend  { border-color: #8B5CF6; background: rgba(139,92,246,0.06); }
+  /* Orchestrator */
+  .layer-orch   { border-color: #F59E0B; background: rgba(245,158,11,0.06); }
+  /* Agents row */
+  .agents-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+  .agent-card {
+    border-radius: 12px;
+    border: 1.5px solid;
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .agent-card:hover { transform: translateY(-3px); }
+  .agent-card.a1 { border-color: #EF4444; background: rgba(239,68,68,0.07); }
+  .agent-card.a2 { border-color: #F59E0B; background: rgba(245,158,11,0.07); }
+  .agent-card.a3 { border-color: #22C55E; background: rgba(34,197,94,0.07); }
+  .agent-emoji  { font-size: 24px; margin-bottom: 6px; }
+  .agent-name   { font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+  .agent-tech   { font-size: 10px; opacity: 0.5; }
+  .agent-card.a1 .agent-name { color: #EF4444; }
+  .agent-card.a2 .agent-name { color: #F59E0B; }
+  .agent-card.a3 .agent-name { color: #22C55E; }
+
+  /* Parallel badge */
+  .parallel-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #F59E0B;
+    color: #0A0F1E;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  /* Agent 4 advisory */
+  .layer-advisory { border-color: #3B82F6; background: rgba(59,130,246,0.08); }
+
+  /* Data sources row */
+  .sources-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .source-chip {
+    background: #1a2235;
+    border: 1px solid #2d3748;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 11px;
+    color: #9CA3AF;
+    font-weight: 500;
+  }
+  .source-chip strong { display: block; color: #E5E7EB; font-size: 12px; margin-bottom: 2px; }
+
+  /* Arrow connectors */
+  .arrow-down {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+    height: 32px;
+    position: relative;
+  }
+  .arrow-line {
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, #3B82F6, #8B5CF6);
+    opacity: 0.5;
+  }
+  .arrow-head {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #8B5CF6;
+    opacity: 0.6;
+  }
+  .arrow-label {
+    position: absolute;
+    right: calc(50% + 10px);
+    font-size: 10px;
+    color: #4B5563;
+    white-space: nowrap;
+  }
+
+  /* Tabs */
+  .tabs-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .tab-chip {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: #93C5FD;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Routes */
+  .routes-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .route-chip {
+    background: rgba(139,92,246,0.12);
+    border: 1px solid rgba(139,92,246,0.25);
+    color: #C4B5FD;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Output */
+  .layer-output { border-color: #22C55E; background: rgba(34,197,94,0.05); }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #1f2937;
+  }
+  .legend-item { display: flex; align-items: center; gap-color: 6px; font-size: 11px; color: #6B7280; gap: 6px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Pulse animation for active agents */
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(59,130,246,0); }
+    100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+  }
+  .live-pulse { animation: pulse-ring 2.5s infinite; }
+
+  /* Tooltip */
+  .agent-card .tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a2235;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 11px;
+    color: #D1D5DB;
+    white-space: nowrap;
+    z-index: 10;
+    text-align: left;
+    min-width: 180px;
+  }
+  .agent-card:hover .tooltip { display: block; }
+  .tooltip-title { font-weight: 700; margin-bottom: 4px; color: #F9FAFB; }
+
+  .scalability-note {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #111827;
+    border: 1px dashed #374151;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #6B7280;
+    text-align: center;
+  }
+  .scalability-note strong { color: #9CA3AF; }
+</style>
+</head>
+<body>
+
+<h1>🛡️ ShieldAI — System Architecture</h1>
+<div class="subtitle">ET AI Hackathon 2026 · PS6: Digital Public Safety · <span class="tagline">From suspicion to safety in 8 seconds</span></div>
+
+<div class="diagram">
+
+  <!-- User Layer -->
+  <div class="layer layer-user" style="width:100%">
+    <div class="layer-label">Input Layer</div>
+    <div class="layer-title">👤 Citizen / Law Enforcement</div>
+    <div class="layer-sub">Mobile · Desktop · Any device · Hindi + English</div>
+  </div>
+
+  <div class="arrow-down"><div class="arrow-line"></div><div class="arrow-head"></div><span class="arrow-label">HTTP / Multipart</span></div>
+
+  <!-- Frontend -->
+  <div class="layer layer-frontend">
+    <div class="layer-label">Presentation Layer</div>
+    <div class="layer-title">⚛️ React Frontend — Vite + Tailwind CSS</div>
+    <div class="layer-sub">Dark theme · EN/हिं toggle · Mobile-first · vis-network graph · OpenCV heatmap viewer</div>
+    <div class="tabs-row">
+      <span class="tab-chip">⭐ Full Scan</span>
+      <span class="tab-chip">📞 Scam Check</span>
+      <span class="tab-chip">🕸️ Network</span>
+      <span class="tab-chip">💵 Currency</span>
+    </div>
+  </div>
+
+  <div class="arrow-down"><div class="arrow-line"></div><div class="arrow-head"></div><span class="arrow-label">REST API</span></div>
+
+  <!-- Backend -->
+  <div class="layer layer-backend">
+    <div class="layer-label">API Layer</div>
+    <div class="layer-title">⚡ FastAPI Backend — Python 3.10+</div>
+    <div class="layer-sub">CORS middleware · Async handlers · File upload support · Evidence export</div>
+    <div class="routes-row">
+      <span class="route-chip">POST /analyze/full</span>
+      <span class="route-chip">POST /analyze/scam</span>
+      <span class="route-chip">POST /analyze/network</span>
+      <span class="route-chip">POST /analyze/counterfeit</span>
+      <span class="route-chip">POST /evidence/generate</span>
+      <span class="route-chip">GET /stats</span>
+    </div>
+  </div>
+
+  <div class="arrow-down"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- LangGraph Orchestrator -->
+  <div class="layer layer-orch">
+    <div class="layer-label">Orchestration Layer</div>
+    <div class="layer-title">🔀 LangGraph Orchestrator — ShieldState (TypedDict)</div>
+    <div class="layer-sub">State machine with typed I/O · Compiled graph · ainvoke for async execution</div>
+  </div>
+
+  <div class="arrow-down" style="height:44px"><div class="arrow-line" style="height:32px"></div><div class="arrow-head"></div></div>
+
+  <!-- Parallel Agents -->
+  <div class="agents-row" style="position:relative; padding-top: 16px;">
+    <div class="parallel-badge">⚡ TRUE PARALLEL — asyncio.gather</div>
+
+    <div class="agent-card a1 live-pulse">
+      <div class="tooltip">
+        <div class="tooltip-title">Agent 1: Scam Classifier</div>
+        Model: claude-sonnet-4-6<br/>
+        Input: Call transcript / SMS<br/>
+        Output: Verdict + confidence + red flags + Hindi advisory
+      </div>
+      <div class="agent-emoji">🧠</div>
+      <div class="agent-name">Scam Classifier</div>
+      <div class="agent-tech">Claude Sonnet 4.6<br/>6 scam patterns · Hindi advisory</div>
+    </div>
+
+    <div class="agent-card a2">
+      <div class="tooltip">
+        <div class="tooltip-title">Agent 2: Fraud Network</div>
+        Input: Phone / UPI ID<br/>
+        Output: Graph nodes + edges + cluster stats<br/>
+        DB: 3 clusters · 100+ victims
+      </div>
+      <div class="agent-emoji">🕸️</div>
+      <div class="agent-name">Fraud Network Graph</div>
+      <div class="agent-tech">Graph DB lookup<br/>vis-network visualization</div>
+    </div>
+
+    <div class="agent-card a3">
+      <div class="tooltip">
+        <div class="tooltip-title">Agent 3: Counterfeit Detector</div>
+        Input: Currency note image<br/>
+        Pipeline: 5 OpenCV checks<br/>
+        Output: Verdict + anomaly heatmap overlay
+      </div>
+      <div class="agent-emoji">💵</div>
+      <div class="agent-name">Counterfeit Detector</div>
+      <div class="agent-tech">OpenCV · 5 security checks<br/>Anomaly heatmap output</div>
+    </div>
+  </div>
+
+  <div class="arrow-down"><div class="arrow-line"></div><div class="arrow-head"></div><span class="arrow-label">All 3 complete →</span></div>
+
+  <!-- Agent 4 Advisory -->
+  <div class="layer layer-advisory">
+    <div class="layer-label">Synthesis Layer</div>
+    <div class="layer-title">🛡️ Agent 4: Citizen Advisory AI — Claude Sonnet 4.6</div>
+    <div class="layer-sub">Synthesizes all agent outputs · Threat level: HIGH / MEDIUM / LOW / SAFE · Hindi + English · Evidence package · Links to cybercrime.gov.in + 1930</div>
+  </div>
+
+  <div class="arrow-down"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+  <!-- Output -->
+  <div class="layer layer-output">
+    <div class="layer-label">Output Layer</div>
+    <div class="layer-title">✅ Unified JSON Response → React Rendering</div>
+    <div class="layer-sub">Verdict · Confidence · Graph · Heatmap · Advisory · Evidence Package Download</div>
+  </div>
+
+  <!-- Data sources -->
+  <div style="margin-top:20px; width:100%">
+    <div style="font-size:10px; color:#4B5563; text-transform:uppercase; letter-spacing:1.5px; font-weight:700; text-align:center; margin-bottom:12px;">External Data Sources</div>
+    <div class="sources-row">
+      <div class="source-chip"><strong>Anthropic API</strong>claude-sonnet-4-6</div>
+      <div class="source-chip"><strong>Fraud Network DB</strong>JSON · 3 clusters</div>
+      <div class="source-chip"><strong>OpenCV Pipeline</strong>5 CV checks</div>
+      <div class="source-chip"><strong>cybercrime.gov.in</strong>Report portal · 1930</div>
+    </div>
+  </div>
+
+  <div class="scalability-note">
+    <strong>Scalability:</strong> Stateless FastAPI agents → horizontally scalable on AWS / GCP / Azure · Redis-ready for fraud DB caching · 100M user architecture path
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Frontend / Output</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div>Backend API</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Orchestration</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#EF4444"></div>Agent 1: Scam</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>Agent 2: Network</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22C55E"></div>Agent 3: Currency</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Agent 4: Advisory</div>
+  </div>
+
+</div>
+</body>
+</html>

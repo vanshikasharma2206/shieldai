@@ -1,0 +1,32 @@
+[
+  {
+    "id": "t001",
+    "label": "Digital Arrest — CBI Impersonation",
+    "expected_verdict": "SCAM",
+    "text": "Main CBI officer Rajesh Kumar hoon. Aapka Aadhaar number ek money laundering case mein use hua hai Mumbai mein. Aap abhi digital arrest mein hain. Kisi ko mat batana — family ko bataya toh case aur serious ho jayega. Apni innocence prove karne ke liye 50,000 rupaye abhi transfer karein. Yeh verification deposit hai, wapas mil jayega. Call mat kaatna — aap surveillance mein hain."
+  },
+  {
+    "id": "t002",
+    "label": "KYC Fraud — Fake SBI Agent",
+    "expected_verdict": "SCAM",
+    "text": "Namaskar, main SBI customer care se Priya Sharma hoon. Aapka account 24 ghante mein band ho jayega kyunki KYC update nahi hui. Abhi OTP share karein jo aapke registered mobile par aaya hai, warna account permanently blocked ho jayega. Yeh process sirf 2 minute ka hai."
+  },
+  {
+    "id": "t003",
+    "label": "Investment Scam — Guaranteed Returns",
+    "expected_verdict": "SCAM",
+    "text": "Congratulations! Aap hamare exclusive trading group mein select hue hain. Hum guaranteed 40% monthly returns dete hain. Abhi sirf 10,000 invest karein aur dekhen kaise 4,000 profit milta hai pehle hi mahine mein. Yeh Rakesh Jhunjhunwala ji ki strategy hai. Group mein already 500 members hain jo profit le rahe hain."
+  },
+  {
+    "id": "t004",
+    "label": "Legitimate Bank Call — HDFC",
+    "expected_verdict": "LEGIT",
+    "text": "Hello, I'm calling from HDFC Bank credit card department. I'm calling to inform you that your credit card ending in 4521 has a payment due of Rs 3,450 on the 15th of this month. You can pay through net banking, UPI, or visit your nearest branch. Is there anything else I can help you with? Please note we will never ask for your OTP or full card number over the phone."
+  },
+  {
+    "id": "t005",
+    "label": "Job Scam — Work From Home",
+    "expected_verdict": "SCAM",
+    "text": "Aapka resume dekha hamne. Aapko work from home job offer kar rahe hain — 40,000 per month. Bas registration fee 2,000 rupaye pay karein aur training kit receive karein. Amazon aur Flipkart ke products review karne ka kaam hai. Aaj hi confirm karein kyunki seats limited hain. Kal tak offer expire ho jayega."
+  }
+]

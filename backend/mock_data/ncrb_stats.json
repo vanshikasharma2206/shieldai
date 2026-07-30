@@ -1,0 +1,133 @@
+{
+  "source": "National Crime Records Bureau, Ministry of Home Affairs",
+  "report_year": 2023,
+  "published": "2024",
+  "accessed": "2026-06-25T21:25:43.276547",
+  "national_totals": {
+    "cyber_crimes_registered": 1140000,
+    "cyber_crimes_2022": 712000,
+    "cyber_crimes_2021": 452000,
+    "yoy_growth_2023": 60.1,
+    "charge_sheet_rate": 32.4,
+    "conviction_rate": 4.2
+  },
+  "digital_arrest_specific": {
+    "source": "MHA Advisory Oct 2024",
+    "losses_jan_sep_2024_crore": 1776,
+    "complaints_jan_sep_2024": 92334,
+    "avg_loss_per_victim_lakh": 1.92
+  },
+  "state_wise_top10": [
+    {
+      "state": "Uttar Pradesh",
+      "cases": 67451,
+      "rank": 1
+    },
+    {
+      "state": "Telangana",
+      "cases": 57095,
+      "rank": 2
+    },
+    {
+      "state": "Karnataka",
+      "cases": 49734,
+      "rank": 3
+    },
+    {
+      "state": "Maharashtra",
+      "cases": 45331,
+      "rank": 4
+    },
+    {
+      "state": "Rajasthan",
+      "cases": 42765,
+      "rank": 5
+    },
+    {
+      "state": "Assam",
+      "cases": 36594,
+      "rank": 6
+    },
+    {
+      "state": "Odisha",
+      "cases": 31589,
+      "rank": 7
+    },
+    {
+      "state": "Gujarat",
+      "cases": 28219,
+      "rank": 8
+    },
+    {
+      "state": "Jharkhand",
+      "cases": 26891,
+      "rank": 9
+    },
+    {
+      "state": "Haryana",
+      "cases": 24983,
+      "rank": 10
+    }
+  ],
+  "crime_type_breakdown": {
+    "financial_fraud": {
+      "count": 758000,
+      "pct": 66.5
+    },
+    "ott_platform_fraud": {
+      "count": 89000,
+      "pct": 7.8
+    },
+    "online_job_fraud": {
+      "count": 78000,
+      "pct": 6.8
+    },
+    "sextortion": {
+      "count": 67000,
+      "pct": 5.9
+    },
+    "fake_customer_care": {
+      "count": 54000,
+      "pct": 4.7
+    },
+    "others": {
+      "count": 94000,
+      "pct": 8.3
+    }
+  },
+  "modus_operandi_top5": [
+    {
+      "method": "UPI/PhonePe/GPay fraud",
+      "cases": 345000
+    },
+    {
+      "method": "Digital Arrest Scam",
+      "cases": 92334
+    },
+    {
+      "method": "OTP/KYC fraud",
+      "cases": 187000
+    },
+    {
+      "method": "Investment scam",
+      "cases": 156000
+    },
+    {
+      "method": "Job/WFH scam",
+      "cases": 78000
+    }
+  ],
+  "cert_in_2023": {
+    "incidents_handled": 1590000,
+    "ransomware_attacks": 4192,
+    "data_breaches_reported": 2194,
+    "source": "CERT-In Annual Report 2023"
+  },
+  "ficn_rbi_2025": {
+    "source": "RBI Annual Report 2024-25",
+    "fake_500_notes_seized": 88800,
+    "fake_2000_notes_seized": 7492,
+    "yoy_increase_500_pct": 12.4,
+    "note": "Record FICN seizures flagged for high-denomination notes"
+  }
+}

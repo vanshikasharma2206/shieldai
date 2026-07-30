@@ -1,0 +1,34 @@
+{
+  "name": "ShieldAI — Digital Fraud Defense",
+  "short_name": "ShieldAI",
+  "description": "India's Real-Time Digital Fraud Defense Network",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F1E",
+  "theme_color": "#3B82F6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/shield.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["utilities", "security"],
+  "lang": "en-IN",
+  "shortcuts": [
+    {
+      "name": "Scam Check",
+      "short_name": "Scam",
+      "url": "/?tab=scam",
+      "description": "Check a suspicious message or call"
+    },
+    {
+      "name": "Call 1930",
+      "short_name": "1930",
+      "url": "tel:1930",
+      "description": "National Cyber Crime Helpline"
+    }
+  ]
+}
